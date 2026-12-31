@@ -27,5 +27,3 @@ export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
 export EDITOR=vim
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
-
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
