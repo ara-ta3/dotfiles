@@ -24,6 +24,31 @@ setup() {
     [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/.vim" ]
 }
 
+@test "git-config applies shared aliases and ignores" {
+    make_dotfiles git-config
+    git init -q "$HOME/repo"
+    touch "$HOME/repo/.DS_Store"
+
+    [ "$(git config alias.br)" = "branch -vv" ]
+    [ -z "$(git -C "$HOME/repo" status --porcelain)" ]
+}
+
+@test "git-config keeps personal settings out of the repository" {
+    make_dotfiles git-config
+    git config --global user.name someone
+
+    [ "$(git config --file "$HOME/.gitconfig" user.name)" = "someone" ]
+}
+
+@test "clean-git-config removes only the shared settings" {
+    make_dotfiles git-config
+    git config --global user.name someone
+    make_dotfiles clean-git-config
+
+    [ -z "$(git config alias.br)" ]
+    [ "$(git config user.name)" = "someone" ]
+}
+
 @test "install-zsh links .zshrc" {
     make_dotfiles "$HOME/.zshrc"
 

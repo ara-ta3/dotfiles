@@ -1,0 +1,20 @@
+[alias]
+	br = branch -vv
+	graph = log --graph --date=short --decorate=short --pretty=format:'%Cgreen%h %Creset%cd %Cblue%cn %Cred%d %Creset%s'
+	mm = "!sh -c '(git br|grep master > /dev/null) && git merge origin/master || git merge origin/main'"
+	rr = "!sh -c '(git br|grep master > /dev/null) && git rebase origin/master || git rebase origin/main'"
+	f = fetch -p
+	m = merge
+	pushf = push --force-with-lease
+	ch = checkout --progress
+	s = switch
+	sc = switch -c
+	r = restore --progress
+	wp = worktree prune -v
+[core]
+	pager = less -cm
+	quotepath = false
+[pager]
+	branch = false
+[init]
+	defaultBranch = main
