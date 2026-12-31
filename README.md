@@ -7,8 +7,6 @@ dotfiles
 - cat
   - https://github.com/sharkdp/bat
 - ls
-  - https://github.com/ogham/exa
-- ls
   - https://github.com/lsd-rs/lsd
     - アイコンの表示にnerd-fontかfont-awesomeが必要になる
   - Ref
