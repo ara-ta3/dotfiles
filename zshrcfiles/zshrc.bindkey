@@ -67,10 +67,9 @@ function do_enter() {
 }
 
 function documents-peco () {
-    local ds="$(echo $HOME/Documents/Workspace)\n$(find $HOME/Documents/Workspace -type d -depth 2)"
-    local selected_dir=$(echo $ds|sort|peco --query "$LBUFFER")
+    local selected_dir=$(find "$HOME/Documents" -maxdepth 3 -name '.*' -prune -o -type d -print 2> /dev/null | sort | peco --query "$LBUFFER")
     if [ -n "$selected_dir" ]; then
-        BUFFER="cd ${selected_dir}"
+        BUFFER="cd ${(q)selected_dir}"
         zle accept-line
     fi
 }
