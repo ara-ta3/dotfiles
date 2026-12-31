@@ -19,6 +19,7 @@ run_in_new_terminal() {
 @test "new terminal starts without errors" {
     run_in_new_terminal exit 2> "$BATS_TEST_TMPDIR/errors.txt"
 
+    cat "$BATS_TEST_TMPDIR/errors.txt"
     [ ! -s "$BATS_TEST_TMPDIR/errors.txt" ]
 }
 
