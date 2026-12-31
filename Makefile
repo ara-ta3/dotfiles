@@ -2,28 +2,14 @@ current_dir=$(shell pwd)
 nvim_config=$(HOME)/.config/nvim
 nvim_config_source=$(current_dir)/.vim
 
-.PHONY: install-nvim init-nvim test test-zsh test-links test-vim test-nvim test-brewfile
+.PHONY: install-nvim init-nvim test
 
 ###################################
 #####           test          #####
 ###################################
 
-test: test-zsh test-links test-vim test-nvim test-brewfile
-
-test-zsh:
-	for file in .zshrc zshrcfiles/*; do zsh -n $$file || exit 1; done
-
-test-links:
-	./test/links.sh
-
-test-vim:
-	./test/editor.sh vim
-
-test-nvim:
-	./test/editor.sh nvim
-
-test-brewfile:
-	./test/brewfile.sh
+test:
+	bats test
 
 ###################################
 #####           vim           #####

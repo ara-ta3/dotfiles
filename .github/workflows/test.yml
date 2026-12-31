@@ -17,5 +17,5 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - run: brew install vim neovim deno
-      - run: make --keep-going test
+      - run: brew install bats-core vim neovim deno
+      - run: make test

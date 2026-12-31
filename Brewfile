@@ -1,6 +1,7 @@
 brew "automake"
 brew "awscli"
 brew "bat"
+brew "bats-core"
 brew "coreutils"
 brew "deno"
 brew "lsd"
