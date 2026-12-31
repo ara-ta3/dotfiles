@@ -1,4 +1,8 @@
 current_dir=$(shell pwd)
+nvim_config=$(HOME)/.config/nvim
+nvim_config_source=$(current_dir)/.vim
+
+.PHONY: install-nvim init-nvim
 
 ###################################
 #####           vim           #####
@@ -7,7 +11,15 @@ current_dir=$(shell pwd)
 install-ideavim: $(HOME)/.ideavimrc
 
 install-nvim: $(HOME)/.config
-	ln -s $(HOME)/dotfiles/.vim $</nvim
+	@if [ -L "$(nvim_config)" ] && [ "$$(readlink "$(nvim_config)")" = "$(nvim_config_source)" ]; then \
+		:; \
+	else \
+		rm -rf "$(nvim_config)"; \
+		ln -s "$(nvim_config_source)" "$(nvim_config)"; \
+	fi
+
+init-nvim: install-nvim
+	nvim --headless '+call dein#install()' '+qall'
 
 install-vim: clean-vim
 	ln -sf $(current_dir)/.vim $(HOME)/.vim
@@ -24,9 +36,6 @@ install-node-manager:
 	curl https://get.volta.sh | bash
 	echo "export $$VOLTA_HOME=$$HOME/.volta"
 	echo "export $$PATH=$$VOLTA_HOME/bin:$$PATH"
-
-install-textlint:
-	npm install -g textlint textlint-rule-preset-ja-technical-writing textlint-lsp
 
 install-config: $(HOME)/.config/peco git-config
 
