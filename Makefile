@@ -15,8 +15,6 @@ test:
 #####           vim           #####
 ###################################
 
-install-ideavim: $(HOME)/.ideavimrc
-
 install-nvim: $(HOME)/.config
 	@if [ -L "$(nvim_config)" ] && [ "$$(readlink "$(nvim_config)")" = "$(nvim_config_source)" ]; then \
 		:; \
@@ -50,9 +48,6 @@ clean-vim:
 
 clean-nvim:
 	rm -rf $(HOME)/.config/nvim
-
-$(HOME)/.ideavimrc: $(current_dir)/ideavimrc
-	ln -sf $< $@
 
 $(HOME)/.config/peco: $(HOME)/.config
 	rm -rf $@
