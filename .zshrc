@@ -27,3 +27,13 @@ export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
 export EDITOR=vim
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
+
+# Added by Devin
+export PATH="/Users/arata/.codeium/windsurf/bin:$PATH"
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/arata/.local/bin:$PATH"
