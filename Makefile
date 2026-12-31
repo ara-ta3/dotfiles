@@ -28,7 +28,7 @@ install-nvim: $(HOME)/.config
 init-nvim: install-nvim
 	nvim --headless '+qall'
 
-install-vim: clean-vim
+install-vim:
 	ln -sf $(current_dir)/.vimrc $(HOME)/.vimrc
 
 install-brew:
@@ -46,7 +46,7 @@ install-config: $(HOME)/.config/peco git-config
 clean: clean-vim clean-nvim clean-git-config
 
 clean-vim:
-	rm -rf $(HOME)/.vim
+	rm -f $(HOME)/.vimrc
 
 clean-nvim:
 	rm -rf $(HOME)/.config/nvim
