@@ -30,6 +30,8 @@ nnoremap <Up>   gk
 nnoremap W :<C-u>w<CR>
 nnoremap qq :q<CR>
 nnoremap <C-k> D
+noremap <C-d> 5<C-d>
+noremap <C-u> 5<C-u>
 
 function! ToggleUnderscoreInIskeyword()
     let l:ikw = &iskeyword
