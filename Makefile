@@ -2,7 +2,14 @@ current_dir=$(shell pwd)
 nvim_config=$(HOME)/.config/nvim
 nvim_config_source=$(current_dir)/.vim
 
-.PHONY: install-nvim init-nvim
+.PHONY: install-nvim init-nvim test
+
+###################################
+#####           test          #####
+###################################
+
+test:
+	bats test
 
 ###################################
 #####           vim           #####
