@@ -2,7 +2,11 @@ autoload -Uz vcs_info
 autoload -U colors && colors
 zmodload zsh/datetime
 
-typeset -gi booted_at=${${(s: :)"$(sysctl -n kern.boottime)"}[4]%,}
+if [[ -r /proc/stat ]]; then
+    typeset -gi booted_at=$(awk '/^btime/ {print $2}' /proc/stat)
+else
+    typeset -gi booted_at=${${(s: :)"$(sysctl -n kern.boottime)"}[4]%,}
+fi
 
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:git:*' formats '%b'
