@@ -70,7 +70,8 @@ clean-zsh:
 	rm -f $(HOME)/.zcompdump
 
 install-zsh: $(HOME)/.zshrc \
-	$(HOME)/.zfunc/_docker \
+	$(HOME)/.zfunc/_docker
+	chmod go-w "$$(brew --prefix)/share"
 
 $(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@

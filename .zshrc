@@ -1,3 +1,6 @@
+typeset -U path PATH fpath FPATH
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
 setopt auto_pushd
 setopt auto_cd
 setopt auto_list
@@ -19,11 +22,10 @@ source ~/dotfiles/zshrcfiles/zshrc.prompt
 source ~/dotfiles/zshrcfiles/zshrc.func
 
 export HISTFILE=${HOME}/.zsh_history
-export HISTSIZE=1000
+export HISTSIZE=100000
 export SAVEHIST=100000
 export WORDCHARS='*?.[]~&;!#$%^(){}<>+'
-export TERM=xterm-color
 export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
-export EDITOR=vim
+export EDITOR=nvim
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
