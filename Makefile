@@ -2,7 +2,7 @@ current_dir=$(shell pwd)
 nvim_config=$(HOME)/.config/nvim
 nvim_config_source=$(current_dir)/nvim
 
-.PHONY: install-nvim init-nvim git-config clean-git-config test
+.PHONY: install-nvim init-nvim git-config clean-git-config mise-config clean-mise-config test
 
 ###################################
 #####           test          #####
@@ -39,9 +39,9 @@ install-apt:
 	sudo apt-get update
 	xargs -a Aptfile sudo apt-get install -y
 
-install-config: $(HOME)/.config/peco git-config
+install-config: $(HOME)/.config/peco git-config mise-config
 
-clean: clean-vim clean-nvim clean-git-config
+clean: clean-vim clean-nvim clean-git-config clean-mise-config
 
 clean-vim:
 	rm -f $(HOME)/.vimrc
@@ -91,3 +91,14 @@ clean-git-config:
 
 $(HOME)/.gitconfig:
 	touch $@
+
+###################################
+#####           mise          #####
+###################################
+
+mise-config: $(HOME)/.config
+	mkdir -p $(HOME)/.config/mise
+	ln -sf $(current_dir)/config/mise/config.toml $(HOME)/.config/mise/config.toml
+
+clean-mise-config:
+	rm -f $(HOME)/.config/mise/config.toml

@@ -5,6 +5,7 @@ setup() {
 run_in_new_terminal() {
     use_isolated_home "$BATS_TEST_TMPDIR/home"
     ln -s "$DOTFILES/.zshrc" "$HOME/.zshrc"
+    cd "$HOME"
     env -i HOME="$HOME" USER="$USER" TERM=xterm-256color zsh -l -i -c "$1" < /dev/null
 }
 
@@ -37,4 +38,10 @@ run_in_new_terminal() {
     run_in_new_terminal 'op() { print -r -- "$*" }; with-secrets npm run dev' > "$BATS_TEST_TMPDIR/op_arguments.txt"
 
     [ "$(cat "$BATS_TEST_TMPDIR/op_arguments.txt")" = "run --env-file=$BATS_TEST_TMPDIR/home/.env.op -- npm run dev" ]
+}
+
+@test "new terminal activates mise" {
+    command -v mise || skip "mise is not installed"
+
+    run_in_new_terminal '(( $+functions[mise] ))'
 }

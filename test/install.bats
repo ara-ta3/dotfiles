@@ -66,3 +66,9 @@ setup() {
 
     [ "$(cat "$HOME/.env.op")" = "OPENAI_API_KEY=op://Mine/OpenAI/key" ]
 }
+
+@test "mise-config links the shared tool versions" {
+    make_dotfiles mise-config
+
+    [ "$(readlink "$HOME/.config/mise/config.toml")" = "$DOTFILES/config/mise/config.toml" ]
+}

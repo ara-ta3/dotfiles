@@ -28,6 +28,7 @@ export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
 export EDITOR=vim
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 for highlighter in {$HOMEBREW_PREFIX,/usr}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
     if [ -r $highlighter ]; then
         source $highlighter
