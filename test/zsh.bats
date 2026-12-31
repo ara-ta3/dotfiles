@@ -32,3 +32,11 @@ run_in_new_terminal() {
 @test "history search covers all saved history" {
     run_in_new_terminal '(( HISTSIZE >= SAVEHIST ))'
 }
+
+@test "git speaks English even in a Japanese locale" {
+    git init -q -b main "$BATS_TEST_TMPDIR/repository"
+
+    run run_in_new_terminal "LANG=ja_JP.UTF-8 git -C '$BATS_TEST_TMPDIR/repository' status"
+
+    [[ "$output" == *"On branch main"* ]]
+}

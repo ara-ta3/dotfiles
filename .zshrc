@@ -27,6 +27,7 @@ export WORDCHARS='*?.[]~&;!#$%^(){}<>+'
 export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
 export EDITOR=vim
+export LC_MESSAGES=C
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
 for highlighter in {$HOMEBREW_PREFIX,/usr}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
     if [ -r $highlighter ]; then
