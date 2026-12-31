@@ -38,6 +38,10 @@ install-brew:
 clean-brew:
 	brew bundle cleanup
 
+install-apt:
+	sudo apt-get update
+	xargs -a Aptfile sudo apt-get install -y
+
 install-config: $(HOME)/.config/peco git-config
 
 clean: clean-vim clean-nvim clean-git-config
