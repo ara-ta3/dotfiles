@@ -19,3 +19,11 @@ jobs:
       - uses: actions/checkout@v7
       - run: brew install bats-core vim neovim deno zsh-completions zsh-syntax-highlighting
       - run: make test
+
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y bats zsh zsh-syntax-highlighting
+      - run: bats test/install.bats test/zsh.bats

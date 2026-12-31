@@ -23,6 +23,8 @@ run_in_new_terminal() {
 }
 
 @test "new terminal finds Homebrew before loading aliases and completion" {
+    [ -x /opt/homebrew/bin/brew ] || skip "Homebrew is not installed"
+
     run_in_new_terminal '(( $+commands[brew] && $+_comps[brew] ))'
 }
 
