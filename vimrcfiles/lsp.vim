@@ -22,10 +22,16 @@ if executable('metals')
                 \ })
 endif
 
-nnoremap <C-i> :LspHover<CR>
-nnoremap <C-d> :LspDefinition<CR>
-nnoremap <C-b> :LspImplementation<CR>
+function! s:map_lsp_keys() abort
+    nnoremap <buffer> K <Cmd>LspHover<CR>
+    nnoremap <buffer> gd <Cmd>LspDefinition<CR>
+    nnoremap <buffer> gri <Cmd>LspImplementation<CR>
+endfunction
 
+augroup lsp_keys
+    autocmd!
+    autocmd User lsp_buffer_enabled call s:map_lsp_keys()
+augroup END
 
 " lint
 let g:ale_linters = {

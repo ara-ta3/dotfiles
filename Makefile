@@ -54,12 +54,6 @@ $(HOME)/.config/peco: $(HOME)/.config
 	rm -rf $@
 	cp -rf ./config/peco $@
 
-$(HOME)/.cache/dein.vim: $(HOME)/.cache/install.dein.vim.sh
-	sh $< $@ --use-vim-config
-
-$(HOME)/.cache/install.dein.vim.sh: $(HOME)/.cache
-	curl -fsSL https://raw.githubusercontent.com/Shougo/dein-installer.vim/master/installer.sh > $@
-
 $(HOME)/.config:
 	mkdir -p $@
 

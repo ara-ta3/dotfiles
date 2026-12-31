@@ -9,8 +9,9 @@ function! ToggleAutoFmtEnabled()
     else
         let g:auto_fmt_enabled = 1
     endif
+    echo 'auto format:' (g:auto_fmt_enabled ? 'on' : 'off')
 endfunction
-nnoremap <C-f> :call ToggleAutoFmtEnabled()<CR>
+nnoremap <Space>f <Cmd>call ToggleAutoFmtEnabled()<CR>
 
 function! s:format_unless_just_undone() abort
     try
