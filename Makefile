@@ -72,7 +72,7 @@ clean-zsh:
 install-zsh: $(HOME)/.zshrc \
 	$(HOME)/.zfunc/_docker \
 
-$(HOME)/.zshrc: .zshrc
+$(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@
 
 $(HOME)/.zfunc/_docker: $(HOME)/.zfunc

@@ -23,3 +23,9 @@ setup() {
 
     [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/.vim" ]
 }
+
+@test "install-zsh links .zshrc" {
+    make_dotfiles "$HOME/.zshrc"
+
+    [ "$(readlink "$HOME/.zshrc")" = "$DOTFILES/.zshrc" ]
+}
