@@ -31,4 +31,3 @@ source $HOME/dotfiles/vimrcfiles/ddc.vim
 source $HOME/dotfiles/vimrcfiles/lsp.vim
 source $HOME/dotfiles/vimrcfiles/fmt.vim
 
-
