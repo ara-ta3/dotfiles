@@ -1,7 +1,4 @@
-alias ls="ls -G"
 alias l="ls"
-alias ll="ls -hl"
-alias la="ls -A"
 alias rm="rm -i"
 alias cp="cp -i"
 alias mv="mv -i"
@@ -15,16 +12,21 @@ alias gwp='git worktree prune -v'
 alias gd='git diff'
 alias g='git'
 alias d='docker'
-which lsd > /dev/null && alias ls='lsd -F'
-which lsd > /dev/null && alias lls='lsd -Fl --header'
-which lsd > /dev/null && alias la='lsd -Fa'
-which lsd > /dev/null && alias lt='lsd --tree --depth 2'
-which lsd > /dev/null && alias llt='lsd -Fl --header --total-size --sort size'
-which lsd > /dev/null && alias ll='lsd --blocks date --blocks size --blocks name --header'
-which lsd > /dev/null && alias lll='lsd -Fl --header --no-symlink'
 
-which bat > /dev/null && alias cat='bat --style=plain --paging=never --theme="Monokai Extended"'
-which bat > /dev/null && alias less='bat --style=plain'
+if (( $+commands[lsd] )); then
+    alias ls='lsd -F'
+    alias la='lsd -Fa'
+    alias ll='lsd --blocks date --blocks size --blocks name --header'
+else
+    alias ls='ls -G'
+    alias la='ls -A'
+    alias ll='ls -hl'
+fi
 
-which procs > /dev/null && alias ps='procs'
-which tldr > /dev/null && alias man='tldr'
+if (( $+commands[bat] )); then
+    alias cat='bat --style=plain --paging=never --theme="Monokai Extended"'
+    alias less='bat --style=plain'
+fi
+
+(( $+commands[procs] )) && alias ps='procs'
+(( $+commands[tldr] )) && alias man='tldr'

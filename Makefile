@@ -38,6 +38,10 @@ install-brew:
 clean-brew:
 	brew bundle cleanup
 
+install-apt:
+	sudo apt-get update
+	xargs -a Aptfile sudo apt-get install -y
+
 install-config: $(HOME)/.config/peco git-config
 
 clean: clean-vim clean-nvim clean-git-config
@@ -62,33 +66,17 @@ $(HOME)/.config:
 #####           zsh           #####
 ###################################
 
-zdirs=$(HOME)/.zfunc \
-	  $(HOME)/.zsh.d
-
 clean-zsh:
-	rm -rf $(zdirs)
 	rm -f $(HOME)/.zcompdump
 
-install-zsh: $(HOME)/.zshrc \
-	$(HOME)/.zfunc/_docker \
+install-zsh: $(HOME)/.zshrc
+	if command -v brew > /dev/null; then \
+		chmod go-w "$$(brew --prefix)/share"; \
+		chmod -R go-w "$$(brew --prefix)/share/zsh"; \
+	fi
 
 $(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@
-
-$(HOME)/.zfunc/_docker: $(HOME)/.zfunc
-	curl -L https://raw.github.com/felixr/docker-zsh-completion/master/_docker > $@
-
-$(zdirs):
-	mkdir -p $@
-
-###################################
-#####           bash           ####
-###################################
-
-install-bash: $(HOME)/.bashrc
-
-$(HOME)/.bashrc: $(current_dir)/bashrc
-	cp -f $< $@
 
 ###################################
 #####           git           #####

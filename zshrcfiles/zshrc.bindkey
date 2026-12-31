@@ -1,11 +1,5 @@
 function peco-select-history() {
-  local tac
-  if which tac > /dev/null; then
-    tac="tac"
-  else
-    tac="tail -r"
-  fi
-  BUFFER=$(\history -n 1| eval $tac | peco --query "$LBUFFER")
+  BUFFER=$(fc -lnr 1 | peco --query "$LBUFFER")
   CURSOR=$#BUFFER
   zle clear-screen
 }
@@ -25,15 +19,16 @@ function peco-path() {
   CURSOR=$#BUFFER
 }
 
-function ghq-peco () {
-    local selected_dir=$(
-        {
-            ghq list -p
-            find "$HOME/.codex/worktrees" -mindepth 2 -maxdepth 2 -type d
-        } | peco --query "$LBUFFER"
-    )
+function select-repository () {
+    {
+        printf "%s\n" "$HOME/dotfiles"
+        ghq list -p
+        find "$HOME/.codex/worktrees" -mindepth 2 -maxdepth 2 -type d 2> /dev/null
+    } | peco --query "$LBUFFER"
+}
 
-    local selected_dir=$(printf "%s\n%s" "~/dotfiles" "$(ghq list -p)"| peco --query "$LBUFFER")
+function ghq-peco () {
+    local selected_dir=$(select-repository)
     if [ -n "$selected_dir" ]; then
         BUFFER="cd ${selected_dir}"
         zle accept-line
@@ -41,24 +36,10 @@ function ghq-peco () {
 }
 
 function gg () {
-    local selected_dir=$(
-        {
-            printf "%s\n" "$HOME/dotfiles"
-            ghq list -p
-            find "$HOME/.codex/worktrees" -mindepth 2 -maxdepth 2 -type d
-        } | peco --query "$LBUFFER"
-    )
+    local selected_dir=$(select-repository)
     if [ -n "$selected_dir" ]; then
         cd ${selected_dir}
     fi
-}
-
-function ghqdir () {
-    cd $(ghq root)/github.com/ara-ta3
-}
-
-function godir () {
-    cd $GOPATH/src/github.com/ara-ta3
 }
 
 function git-get () {
@@ -101,7 +82,6 @@ zle -N do_enter
 zle -N peco-path
 zle -N peco-select-history
 zle -N ghq-peco
-zle -N ghqdir
 bindkey '^r' peco-select-history
 bindkey '^f' peco-path 
 bindkey '^G' ghq-peco

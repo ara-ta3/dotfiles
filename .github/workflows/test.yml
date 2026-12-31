@@ -17,5 +17,16 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - run: brew install bats-core vim neovim deno
+      - run: brew install bats-core vim neovim deno zsh-completions zsh-syntax-highlighting
+      - run: make install-zsh
       - run: make test
+
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: make install-apt
+      - name: Make zsh completion directories writable only by their owner
+        run: zsh -fc 'autoload -Uz compaudit && compaudit' | xargs -r sudo chmod go-w
+      - run: bats test/install.bats test/zsh.bats
