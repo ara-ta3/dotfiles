@@ -1,16 +1,16 @@
 autoload -Uz vcs_info
 autoload -U colors && colors
+zmodload zsh/datetime
+
+typeset -gi booted_at=${${(s: :)"$(sysctl -n kern.boottime)"}[4]%,}
 
 zstyle ':vcs_info:*' enable git
-zstyle ':vcs_info:*' max-exports 6 # formatに入る変数の最大数
-zstyle ':vcs_info:git:*' check-for-changes true
 zstyle ':vcs_info:git:*' formats '%b'
 
 function set_tab_title() {
-  local branch
-  branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
-  repo=$(basename -s .git $(git remote get-url origin 2>/dev/null) 2>/dev/null)
+  local branch=$vcs_info_msg_0_
   if [[ -n "$branch" ]]; then
+    local repo=$(basename -s .git $(git remote get-url origin 2>/dev/null) 2>/dev/null)
     print -Pn "\e]1;$branch@$repo\a"
   else
     print -Pn "\e]1;%2~\a"
@@ -21,29 +21,17 @@ precmd () {
     psvar=()
     LANG=ja_JP.UTF-8 vcs_info
     [[ -n "$vcs_info_msg_0_" ]] && psvar[1]="$vcs_info_msg_0_"
-    psvar[2]=$(get_uptime);
+    set_uptime_label
 }
 
-function get_uptime() {
-    local u res
-    u=$(uptime)
-    echo $u | grep min > /dev/null 2> /dev/null
-    if [ $? -eq 0 ]; then
-        echo $u|awk '{print $3 " " $4}'|tr -d ,
-        return
+function set_uptime_label() {
+    local -i seconds=$(( EPOCHSECONDS - booted_at ))
+    local -i days=$(( seconds / 86400 ))
+    if (( days > 0 )); then
+        psvar[2]="$days days"
+    else
+        psvar[2]="$(( seconds / 3600 )) hrs"
     fi
-    echo $u | grep days > /dev/null 2> /dev/null
-    if [ $? -eq 0 ]; then
-        echo $u|awk '{print $3 " " $4}'|tr -d ,
-        return
-    fi
-    echo $u | grep hrs > /dev/null 2> /dev/null
-    if [ $? -eq 0 ]; then
-        echo $u|awk '{print $3 " " $4}'|tr -d ,
-        return
-    fi
-
-    echo $u|awk '{print $3}'|tr -d ,
 }
 
 
