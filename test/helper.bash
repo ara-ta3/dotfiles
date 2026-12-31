@@ -12,7 +12,7 @@ make_dotfiles() {
 }
 
 run_in_vim() {
-    vim -n -i NONE -es -u "$HOME/.vimrc" "$BATS_TEST_TMPDIR/edited.txt" -S "$BATS_TEST_DIRNAME/in_editor/$1" < /dev/null 3>&-
+    vim -N -n -i NONE -es -u "$HOME/.vimrc" "$BATS_TEST_TMPDIR/edited.txt" -S "$BATS_TEST_DIRNAME/in_editor/$1" < /dev/null 3>&-
 }
 
 run_in_nvim() {

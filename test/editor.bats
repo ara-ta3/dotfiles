@@ -21,6 +21,12 @@ setup() {
     run_in_vim save_after_undo.vim
 }
 
+@test "vim: saving formats the file" {
+    command -v prettier > /dev/null || skip "prettier is not installed"
+
+    run_in_vim save_formats_json.vim
+}
+
 @test "nvim: first launch installs plugins" {
     run_in_nvim nvim_plugins_are_available.vim
 }
