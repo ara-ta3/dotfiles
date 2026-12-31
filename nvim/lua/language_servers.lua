@@ -1,4 +1,4 @@
-vim.lsp.enable({ 'gopls', 'marksman', 'metals', 'pyright', 'terraformls', 'yamlls' })
+vim.lsp.enable({ 'gopls', 'marksman', 'metals', 'pyright', 'yamlls' })
 
 vim.diagnostic.config({ virtual_text = true })
 
