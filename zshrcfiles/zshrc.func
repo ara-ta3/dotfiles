@@ -38,6 +38,10 @@ function gwreview() {
   git switch -c review/$b $b
 }
 
+function with-secrets() {
+    op run --env-file="$HOME/.env.op" -- "$@"
+}
+
 if [[ $OSTYPE == darwin* ]]; then
     function unlock_keychain() {
         security unlock-keychain ~/Library/Keychains/login.keychain-db

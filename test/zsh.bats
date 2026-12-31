@@ -32,3 +32,9 @@ run_in_new_terminal() {
 @test "history search covers all saved history" {
     run_in_new_terminal '(( HISTSIZE >= SAVEHIST ))'
 }
+
+@test "with-secrets runs the command with the 1Password env file" {
+    run_in_new_terminal 'op() { print -r -- "$*" }; with-secrets npm run dev' > "$BATS_TEST_TMPDIR/op_arguments.txt"
+
+    [ "$(cat "$BATS_TEST_TMPDIR/op_arguments.txt")" = "run --env-file=$BATS_TEST_TMPDIR/home/.env.op -- npm run dev" ]
+}
