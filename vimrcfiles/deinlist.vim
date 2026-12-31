@@ -25,7 +25,7 @@ call dein#add('tyru/open-browser.vim')
 call dein#add('hashivim/vim-terraform')
 call dein#add('rcmdnk/vim-markdown')
 
-" texltint
+" lint
 call dein#add('dense-analysis/ale')
 
 " ddc

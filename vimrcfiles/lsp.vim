@@ -29,9 +29,5 @@ nnoremap <C-b> :LspImplementation<CR>
 
 " lint
 let g:ale_linters = {
-\   'markdown': ['textlint'],
-\   'text': ['textlint'],
 \   'scala': ['metals'],
 \}
-let g:ale_markdown_textlint_options = '--config ~/.textlintrc'
-let g:ale_text_textlint_options = '--config ~/.textlintrc'
