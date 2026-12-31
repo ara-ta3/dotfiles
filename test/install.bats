@@ -53,3 +53,16 @@ setup() {
 
     [ "$(readlink "$HOME/.zshrc")" = "$DOTFILES/.zshrc" ]
 }
+
+@test "install-zsh places the 1Password env template" {
+    make_dotfiles "$HOME/.env.op"
+
+    cmp "$HOME/.env.op" "$DOTFILES/config/op/env.template"
+}
+
+@test "install-zsh keeps an edited 1Password env file" {
+    echo "OPENAI_API_KEY=op://Mine/OpenAI/key" > "$HOME/.env.op"
+    make_dotfiles "$HOME/.env.op"
+
+    [ "$(cat "$HOME/.env.op")" = "OPENAI_API_KEY=op://Mine/OpenAI/key" ]
+}

@@ -63,7 +63,7 @@ $(HOME)/.config:
 clean-zsh:
 	rm -f $(HOME)/.zcompdump
 
-install-zsh: $(HOME)/.zshrc
+install-zsh: $(HOME)/.zshrc $(HOME)/.env.op
 	if command -v brew > /dev/null; then \
 		chmod go-w "$$(brew --prefix)/share"; \
 		chmod -R go-w "$$(brew --prefix)/share/zsh"; \
@@ -71,6 +71,10 @@ install-zsh: $(HOME)/.zshrc
 
 $(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@
+
+$(HOME)/.env.op:
+	cp $(current_dir)/config/op/env.template $@
+	chmod 600 $@
 
 ###################################
 #####           git           #####
