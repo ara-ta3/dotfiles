@@ -12,12 +12,25 @@ function d_compose_rebuild () {
     fi
 }
 
-function gww () {
-    git wt $(git wt | tail -n +2 | peco | awk '{print $(NF-1)}')
+function select-worktree () {
+    git worktree list | peco | awk '{print $1}'
 }
 
-function gwwm () {
-    (git br |grep master > /dev/null) && git wt master || git wt main
+function gw () {
+    local worktree_dir=$(select-worktree)
+    if [ -n "$worktree_dir" ]; then
+        cd "$worktree_dir"
+    fi
+}
+
+function gwd () {
+    local worktree_dir=$(select-worktree)
+    [ -z "$worktree_dir" ] && return
+    local main_worktree_dir=$(git worktree list | awk 'NR == 1 {print $1}')
+    local branch=$(git -C "$worktree_dir" branch --show-current)
+    git worktree remove "$worktree_dir" || return
+    [ -d "$PWD" ] || cd "$main_worktree_dir"
+    [ -n "$branch" ] && git -C "$main_worktree_dir" branch -d "$branch"
 }
 
 function gwreview() {
