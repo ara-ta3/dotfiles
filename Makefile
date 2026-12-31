@@ -9,7 +9,7 @@ install-ideavim: $(HOME)/.ideavimrc
 install-nvim: $(HOME)/.config
 	ln -s $(HOME)/dotfiles/.vim $</nvim
 
-install-vim: clean 
+install-vim: clean-vim
 	ln -sf $(current_dir)/.vim $(HOME)/.vim
 	ln -sf $(current_dir)/.vimrc $(HOME)/.vimrc
 
@@ -30,8 +30,12 @@ install-textlint:
 
 install-config: $(HOME)/.config/peco git-config
 
-clean:
+clean: clean-vim clean-nvim
+
+clean-vim:
 	rm -rf $(HOME)/.vim
+
+clean-nvim:
 	rm -rf $(HOME)/.config/nvim
 
 $(HOME)/.ideavimrc: $(current_dir)/ideavimrc
