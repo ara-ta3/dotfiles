@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: brew install bats-core vim neovim deno zsh-completions zsh-syntax-highlighting
+      - run: make install-zsh
       - run: make test
 
   test-ubuntu:

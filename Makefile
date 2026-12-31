@@ -70,7 +70,10 @@ clean-zsh:
 	rm -f $(HOME)/.zcompdump
 
 install-zsh: $(HOME)/.zshrc
-	if command -v brew > /dev/null; then chmod go-w "$$(brew --prefix)/share"; fi
+	if command -v brew > /dev/null; then \
+		chmod go-w "$$(brew --prefix)/share"; \
+		chmod -R go-w "$$(brew --prefix)/share/zsh"; \
+	fi
 
 $(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@
