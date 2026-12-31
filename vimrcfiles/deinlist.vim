@@ -18,7 +18,7 @@ call dein#add('qpkorr/vim-renamer')
 call dein#add('preservim/vim-indent-guides')
 
 " previm
-call dein#add('kannokanno/previm')
+call dein#add('previm/previm')
 call dein#add('tyru/open-browser.vim')
 
 " syntax
