@@ -7,5 +7,3 @@ augroup scala
     autocmd!
     autocmd FileType scala set wildignore+=*/target/*
 augroup END
-
-syntax on

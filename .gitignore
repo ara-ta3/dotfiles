@@ -1,6 +1,4 @@
 *.local
-.vim/.netrwhist
-.vim/colors
 /.atom/compile-cache
 .*.swp
 .DS_Store

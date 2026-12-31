@@ -3,10 +3,9 @@ setup() {
     use_isolated_home "$BATS_TEST_TMPDIR/home"
 }
 
-@test "install-vim links .vim and .vimrc" {
+@test "install-vim links .vimrc" {
     make_dotfiles install-vim
 
-    [ "$(readlink "$HOME/.vim")" = "$DOTFILES/.vim" ]
     [ "$(readlink "$HOME/.vimrc")" = "$DOTFILES/.vimrc" ]
 }
 
@@ -14,14 +13,14 @@ setup() {
     make_dotfiles install-nvim
     make_dotfiles install-vim
 
-    [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/.vim" ]
+    [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/nvim" ]
 }
 
 @test "install-nvim can be run repeatedly" {
     make_dotfiles install-nvim
     make_dotfiles install-nvim
 
-    [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/.vim" ]
+    [ "$(readlink "$HOME/.config/nvim")" = "$DOTFILES/nvim" ]
 }
 
 @test "git-config applies shared aliases and ignores" {

@@ -1,6 +1,6 @@
 current_dir=$(shell pwd)
 nvim_config=$(HOME)/.config/nvim
-nvim_config_source=$(current_dir)/.vim
+nvim_config_source=$(current_dir)/nvim
 
 .PHONY: install-nvim init-nvim git-config clean-git-config test
 
@@ -26,10 +26,9 @@ install-nvim: $(HOME)/.config
 	fi
 
 init-nvim: install-nvim
-	nvim --headless '+call dein#install()' '+qall'
+	nvim --headless '+qall'
 
 install-vim: clean-vim
-	ln -sf $(current_dir)/.vim $(HOME)/.vim
 	ln -sf $(current_dir)/.vimrc $(HOME)/.vimrc
 
 install-brew:
