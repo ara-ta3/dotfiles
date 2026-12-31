@@ -1,8 +1,11 @@
 if &compatible
     set nocompatible
 endif
-let s:dein_base = '~/.config/dein.vim'
-let s:dein_src = '~/.config/dein.vim/repos/github.com/Shougo/dein.vim'
+let s:dein_base = expand('~/.config/dein.vim')
+let s:dein_src = s:dein_base . '/repos/github.com/Shougo/dein.vim'
+if !isdirectory(s:dein_src)
+    execute '!git clone https://github.com/Shougo/dein.vim' shellescape(s:dein_src, 1)
+endif
 execute 'set runtimepath+=' . s:dein_src
 call dein#begin(s:dein_base)
 call dein#add(s:dein_src)
