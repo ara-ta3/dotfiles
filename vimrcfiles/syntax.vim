@@ -6,12 +6,6 @@ augroup END
 augroup scala
     autocmd!
     autocmd FileType scala set wildignore+=*/target/*
-    autocmd FileType sbt.scala set filetype=sbt
-augroup END
-
-augroup markdown
-    autocmd!
-    autocmd FileType md set filetype=markdown
 augroup END
 
 syntax on
