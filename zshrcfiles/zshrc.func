@@ -37,3 +37,21 @@ function gwreview() {
   local b=$1
   git switch -c review/$b $b
 }
+
+if [[ $OSTYPE == darwin* ]]; then
+    function unlock_keychain() {
+        security unlock-keychain ~/Library/Keychains/login.keychain-db
+    }
+
+    function crc() {
+        local name="crc-${PWD:t:l}"
+
+        if screen -ls | grep -Fq ".$name"; then
+            echo "すでに起動しています: $name"
+            return 1
+        fi
+
+        screen -dmS "$name" claude remote-control --spawn=worktree
+        echo "Remote Control を起動しました: $name"
+    }
+fi
