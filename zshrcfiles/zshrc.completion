@@ -6,5 +6,5 @@ zstyle ':completion:*:messages' format '%F{yellow}%d'$DEFAULT
 zstyle ':completion:*:warnings' format '%F{red}No matches%f'$DEFAULT
 zstyle ':completion:*:options' description 'yes'
 zstyle ':completion:*:descriptions' format '%F{yellow}Completing %B%d%b%f'$DEFAULT
-fpath=($HOME/.zsh.d/zsh-completions/src $HOME/.zfunc $fpath)
+fpath+=($HOMEBREW_PREFIX/share/zsh-completions)
 autoload -U compinit && compinit

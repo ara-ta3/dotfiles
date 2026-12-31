@@ -15,7 +15,6 @@ setopt print_eight_bit
 setopt print_exit_value
 setopt pushd_ignore_dups
 source ~/dotfiles/zshrcfiles/zshrc.alias
-source ~/dotfiles/zshrcfiles/zshrc.zplug
 source ~/dotfiles/zshrcfiles/zshrc.completion
 source ~/dotfiles/zshrcfiles/zshrc.bindkey
 source ~/dotfiles/zshrcfiles/zshrc.prompt
@@ -29,3 +28,4 @@ export CLICOLOR=1
 export LSCOLORS=CxGxcxdxCxegedabagacad
 export EDITOR=nvim
 [ -f ${HOME}/.zshrc.local ] && source ${HOME}/.zshrc.local
+source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

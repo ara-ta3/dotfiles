@@ -62,25 +62,14 @@ $(HOME)/.config:
 #####           zsh           #####
 ###################################
 
-zdirs=$(HOME)/.zfunc \
-	  $(HOME)/.zsh.d
-
 clean-zsh:
-	rm -rf $(zdirs)
 	rm -f $(HOME)/.zcompdump
 
-install-zsh: $(HOME)/.zshrc \
-	$(HOME)/.zfunc/_docker
+install-zsh: $(HOME)/.zshrc
 	chmod go-w "$$(brew --prefix)/share"
 
 $(HOME)/.zshrc: $(current_dir)/.zshrc
 	ln -sf $< $@
-
-$(HOME)/.zfunc/_docker: $(HOME)/.zfunc
-	curl -L https://raw.github.com/felixr/docker-zsh-completion/master/_docker > $@
-
-$(zdirs):
-	mkdir -p $@
 
 ###################################
 #####           bash           ####
