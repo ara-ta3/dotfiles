@@ -1,7 +1,7 @@
 if &compatible
     set nocompatible
 endif
-let s:dein_base = expand(has('nvim') ? '~/.config/dein.nvim' : '~/.config/dein.vim')
+let s:dein_base = expand('~/.config/dein.vim')
 let s:dein_src = s:dein_base . '/repos/github.com/Shougo/dein.vim'
 let s:plugin_list = expand('~/dotfiles/vimrcfiles/deinlist.vim')
 if !isdirectory(s:dein_src)
