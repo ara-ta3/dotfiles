@@ -1,11 +1,5 @@
 function peco-select-history() {
-  local tac
-  if which tac > /dev/null; then
-    tac="tac"
-  else
-    tac="tail -r"
-  fi
-  BUFFER=$(\history -n 1| eval $tac | peco --query "$LBUFFER")
+  BUFFER=$(fc -lnr 1 | peco --query "$LBUFFER")
   CURSOR=$#BUFFER
   zle clear-screen
 }
@@ -48,14 +42,6 @@ function gg () {
     fi
 }
 
-function ghqdir () {
-    cd $(ghq root)/github.com/ara-ta3
-}
-
-function godir () {
-    cd $GOPATH/src/github.com/ara-ta3
-}
-
 function git-get () {
     ghq get $1
 }
@@ -96,7 +82,6 @@ zle -N do_enter
 zle -N peco-path
 zle -N peco-select-history
 zle -N ghq-peco
-zle -N ghqdir
 bindkey '^r' peco-select-history
 bindkey '^f' peco-path 
 bindkey '^G' ghq-peco
