@@ -12,9 +12,18 @@ function! ToggleAutoFmtEnabled()
 endfunction
 nnoremap <C-f> :call ToggleAutoFmtEnabled()<CR>
 
+function! s:format_unless_just_undone() abort
+    try
+        undojoin
+    catch /^Vim\%((\a\+)\)\=:E790:/
+        return
+    endtry
+    Neoformat
+endfunction
+
 augroup fmt
   autocmd!
-  autocmd BufWritePre * if g:auto_fmt_enabled | undojoin | Neoformat | endif
+  autocmd BufWritePre * if g:auto_fmt_enabled | call s:format_unless_just_undone() | endif
 augroup END
 
 let g:neoformat_enabled_typescript = ['prettier']
